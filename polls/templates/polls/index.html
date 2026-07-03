@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuestas Disponibles</title>
+    <!-- Enlace al CSS unificado -->
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+
+<!-- Envolvemos con la clase index-view -->
+<div class="index-view">
+    <div class="container">
+        <h1>Portal de Encuestas</h1>
+        <p class="subtitle">Selecciona una pregunta para participar</p>
+
+        {% if latest_question_list %}
+            <ul class="poll-list">
+            {% for question in latest_question_list %}
+                <li class="poll-item">
+                    <a class="poll-link" href="{% url 'polls:detail' question.id %}">
+                        <span>{{ question.question_text }}</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-polls">No hay encuestas disponibles en este momento.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

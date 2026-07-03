@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votar en la Encuesta</title>
+    <!-- Enlace al CSS unificado -->
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+
+<!-- Envolvemos con la clase detail-view -->
+<div class="detail-view">
+    <div class="container">
+        <h1>{{ question.question_text }}</h1>
+        
+        {% if error_message %}
+            <div class="error-box">
+                {{ error_message }}
+            </div>
+        {% endif %}
+        
+        <form action="{% url 'polls:vote' question.id %}" method="post">
+            {% csrf_token %}
+            <div class="options-container">
+                {% for opcion in question.choice_set.all %}
+                    <label class="option-label" for="opcion{{ forloop.counter }}">
+                        <input type="radio" name="choice" id="opcion{{ forloop.counter }}" value="{{ opcion.id }}">
+                        <span>{{ opcion.choice_text }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            
+            <input class="btn-submit" type="submit" value="Enviar Voto">
+            <a class="btn-cancel" href="{% url 'polls:index' %}">Volver al portal</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

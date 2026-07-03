@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados de la Encuesta</title>
+    <!-- Enlace al CSS unificado -->
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+
+<!-- Envolvemos con la clase results-view -->
+<div class="results-view">
+    <div class="container">
+        <h1>{{ question.question_text }}</h1>
+
+        <ul class="results-list">
+        {% for opcion in question.choice_set.all %}
+            <li class="result-item">
+                <div class="result-info">
+                    <span class="choice-text">{{ opcion.choice_text }}</span>
+                    <span class="vote-count">{{ opcion.votes }} voto{{ opcion.votes|pluralize:"s" }}</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill {% if opcion.votes > 0 %}has-votes{% endif %}"></div>
+                </div>
+            </li>
+        {% endfor %}
+        </ul>
+
+        <hr>
+        <a class="btn-back" href="{% url 'polls:detail' question.id %}">¿Quieres votar de nuevo?</a>
+    </div>
+</div>
+
+</body>
+</html>
